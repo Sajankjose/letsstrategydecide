@@ -1,0 +1,2076 @@
+
+<!DOCTYPE html>
+<!-- Geojit Traders Club | Mobile-complete build | 2026-07-16 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore Geojit Traders Club F&O trading plans, compare flexible durations and check which plan may suit your trading pattern." />
+  <meta name="theme-color" content="#07877b" />
+  <title>Geojit Traders Club | Flexible F&O Trading Plans</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Radio+Canada+Big:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --brand: #07877b;
+      --brand-dark: #056b63;
+      --brand-deep: #102c2a;
+      --ink: #172220;
+      --muted: #61716f;
+      --line: #dce7e4;
+      --surface: #ffffff;
+      --soft: #f4f8f7;
+      --mint: #e8f5f2;
+      --blue-soft: #edf4fb;
+      --blue: #4e7898;
+      --gold-soft: #fff6df;
+      --gold: #a66f00;
+      --coral-soft: #fff0ed;
+      --coral: #b85a4c;
+      --dark: #0f1716;
+      --shadow: 0 22px 60px rgba(16, 44, 42, 0.11);
+      --shadow-small: 0 10px 25px rgba(16, 44, 42, 0.08);
+      --radius-xl: 30px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --display: "Radio Canada Big", "Manrope", sans-serif;
+      --body: "Manrope", Arial, sans-serif;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--body);
+      background:
+        radial-gradient(circle at 7% 3%, rgba(7, 135, 123, 0.12), transparent 26%),
+        radial-gradient(circle at 94% 16%, rgba(78, 120, 152, 0.10), transparent 24%),
+        linear-gradient(180deg, #fbfdfd 0%, #f2f7f6 100%);
+    }
+
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { max-width: 100%; }
+    .container { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+
+    .skip-link {
+      position: fixed;
+      left: 16px;
+      top: -80px;
+      z-index: 1000;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--dark);
+      color: #fff;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 16px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(220, 231, 228, .92);
+      background: rgba(251, 253, 253, .88);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo-link { display: inline-flex; align-items: center; flex: 0 0 auto; }
+    .logo { width: 118px; height: auto; display: block; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      color: #526361;
+      font-size: 13px;
+      font-weight: 750;
+    }
+    .nav-links a { position: relative; padding: 9px 0; }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 99px;
+      background: var(--brand);
+      transition: right .22s ease;
+    }
+    .nav-links a:hover::after, .nav-links a:focus-visible::after { right: 0; }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .menu-button {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 20px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid rgba(7, 135, 123, .22);
+      outline-offset: 3px;
+    }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand), #16a293);
+      box-shadow: 0 13px 28px rgba(7, 135, 123, .23);
+    }
+    .btn-primary:hover { box-shadow: 0 18px 34px rgba(7, 135, 123, .28); }
+    .btn-secondary {
+      color: var(--brand-dark);
+      background: rgba(255, 255, 255, .85);
+      border-color: rgba(7, 135, 123, .22);
+      box-shadow: var(--shadow-small);
+    }
+    .btn-secondary:hover { background: var(--mint); }
+    .btn-dark { color: #fff; background: var(--dark); box-shadow: 0 13px 28px rgba(15, 23, 22, .18); }
+    .btn-dark:hover { background: #202c2a; }
+    .btn-small { min-height: 42px; padding: 11px 16px; border-radius: 12px; font-size: 13px; }
+    .arrow { transition: transform .2s ease; }
+    .btn:hover .arrow { transform: translateX(3px); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(64px, 8vw, 108px) 0 64px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      right: -230px;
+      top: -230px;
+      border-radius: 50%;
+      background: rgba(240, 181, 45, .12);
+      filter: blur(2px);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      gap: clamp(42px, 7vw, 82px);
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 18px;
+      padding: 9px 13px;
+      border: 1px solid rgba(7, 135, 123, .18);
+      border-radius: 999px;
+      color: var(--brand-dark);
+      background: rgba(255, 255, 255, .76);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .035em;
+      backdrop-filter: blur(10px);
+    }
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 5px rgba(7, 135, 123, .10);
+    }
+
+    h1, h2, h3, .display { font-family: var(--display); }
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(44px, 6.3vw, 76px);
+      font-weight: 600;
+      line-height: .98;
+      letter-spacing: -.058em;
+    }
+    h1 span { position: relative; color: var(--brand); white-space: nowrap; }
+    h1 span::after {
+      content: "";
+      position: absolute;
+      left: 3%;
+      right: 3%;
+      bottom: -4px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(240, 181, 45, .30);
+      z-index: -1;
+    }
+    .hero-copy {
+      max-width: 655px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .micro-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 25px;
+      color: #536461;
+      font-size: 12px;
+      font-weight: 750;
+    }
+    .micro-trust span { display: inline-flex; align-items: center; gap: 8px; }
+    .micro-trust span::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      padding: 25px;
+      border: 1px solid rgba(220, 231, 228, .96);
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .92);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      right: -85px;
+      bottom: -90px;
+      background: rgba(7, 135, 123, .08);
+      pointer-events: none;
+    }
+    .hero-card-label {
+      margin: 0 0 8px;
+      color: var(--brand-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+    }
+    .hero-card h2 {
+      margin: 0;
+      font-size: clamp(27px, 3.6vw, 40px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+    .hero-card-copy { margin: 10px 0 22px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .plan-switcher { display: grid; gap: 10px; }
+    .plan-switch {
+      position: relative;
+      width: 100%;
+      min-height: 66px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .plan-switch:hover { transform: translateX(4px); border-color: rgba(7, 135, 123, .28); box-shadow: var(--shadow-small); }
+    .plan-switch.active { border-color: rgba(7, 135, 123, .44); background: var(--mint); }
+    .plan-switch strong { display: block; font-size: 14px; }
+    .plan-switch small { color: var(--muted); font-size: 11px; }
+    .plan-switch-price { color: var(--brand-deep); font-family: var(--display); font-size: 19px; font-weight: 700; white-space: nowrap; }
+    .value-pill {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+    .hero-card-note {
+      position: relative;
+      z-index: 1;
+      margin: 16px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .section { padding: clamp(68px, 8vw, 104px) 0; }
+    .section-white { background: rgba(255, 255, 255, .70); border-top: 1px solid rgba(220, 231, 228, .65); border-bottom: 1px solid rgba(220, 231, 228, .65); }
+    .section-head { max-width: 740px; margin: 0 auto 38px; text-align: center; }
+    .section-head.left { margin-left: 0; text-align: left; }
+    .kicker { margin: 0 0 10px; color: var(--brand-dark); font-size: 11px; font-weight: 800; letter-spacing: .10em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(34px, 4.8vw, 56px); font-weight: 600; line-height: 1.04; letter-spacing: -.048em; }
+    .section-head p { margin: 15px auto 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .section-head.left p { margin-left: 0; }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .choice-card {
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(26px, 4vw, 38px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      background: #fff;
+      box-shadow: var(--shadow-small);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .choice-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .choice-card.primary-choice {
+      background: linear-gradient(145deg, var(--brand-deep), #0b5f58 64%, #07877b);
+      border-color: transparent;
+      color: #fff;
+    }
+    .choice-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: var(--mint);
+      color: var(--brand-dark);
+      font-family: var(--display);
+      font-weight: 700;
+    }
+    .primary-choice .choice-icon { color: var(--brand-deep); background: #c8eee8; }
+    .choice-card h3 { margin: 24px 0 10px; font-size: 27px; font-weight: 600; letter-spacing: -.035em; }
+    .choice-card p { margin: 0 0 25px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .primary-choice p { color: rgba(255, 255, 255, .78); }
+    .primary-choice .btn-secondary { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.10); color: #fff; box-shadow: none; }
+    .primary-choice .btn-secondary:hover { background: rgba(255,255,255,.17); }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    .plan-card {
+      position: relative;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 21px 18px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 8px 26px rgba(16,44,42,.05);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .plan-card:hover { transform: translateY(-6px); border-color: rgba(7, 135, 123, .28); box-shadow: var(--shadow); }
+    .plan-card.featured {
+      border-color: rgba(166,111,0,.28);
+      background: linear-gradient(180deg, #fffdf8 0%, #fff8e8 100%);
+      box-shadow: 0 14px 34px rgba(166,111,0,.10);
+    }
+    .plan-badge {
+      align-self: flex-start;
+      min-height: 25px;
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: var(--brand-dark);
+      background: var(--mint);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .plan-badge.gold { color: var(--gold); background: var(--gold-soft); }
+    .plan-duration { display: block; color: #526361; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+    .plan-price-row { display: flex; align-items: baseline; gap: 5px; margin-top: 8px; }
+    .plan-price { font-family: var(--display); font-size: clamp(31px, 3vw, 39px); font-weight: 650; letter-spacing: -.045em; }
+    .plan-gst { color: var(--muted); font-size: 10px; font-weight: 700; }
+    .plan-description { min-height: 66px; margin: 12px 0 18px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .plan-equivalent {
+      min-height: 43px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 18px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      color: var(--brand-dark);
+      background: var(--soft);
+      font-size: 10px;
+      font-weight: 750;
+      line-height: 1.45;
+    }
+    .featured .plan-equivalent { color: var(--gold); background: rgba(255,255,255,.70); }
+    .plan-card .btn { width: 100%; margin-top: auto; padding-left: 10px; padding-right: 10px; }
+    .plans-note { max-width: 880px; margin: 22px auto 0; color: var(--muted); text-align: center; font-size: 11px; line-height: 1.65; }
+
+    .experience-shell {
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      border: 1px solid rgba(220, 231, 228, .96);
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, .94);
+      box-shadow: var(--shadow);
+    }
+    .experience-intro {
+      padding: clamp(28px, 5vw, 50px);
+      background: linear-gradient(150deg, var(--brand-deep), #0b5f58);
+      color: #fff;
+    }
+    .experience-intro .kicker { color: #8cd7cd; }
+    .experience-intro h2 { color: #fff; font-size: clamp(32px, 4vw, 47px); }
+    .experience-intro p { margin: 16px 0 28px; color: rgba(255, 255, 255, .75); font-size: 14px; line-height: 1.7; }
+    .experience-intro .btn-secondary { color: #fff; border-color: rgba(255,255,255,.24); background: rgba(255,255,255,.10); box-shadow: none; }
+    .experience-intro .btn-secondary:hover { background: rgba(255,255,255,.17); }
+
+    .experience-panel { padding: clamp(24px, 4.6vw, 46px); }
+    .experience-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .experience-tab {
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: #526361;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .experience-tab:hover, .experience-tab.active { color: var(--brand-dark); border-color: rgba(7,135,123,.22); background: var(--mint); }
+    .experience-content { min-height: 250px; animation: contentIn .3s ease both; }
+    @keyframes contentIn { from { opacity: .35; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .experience-content h3 { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -.04em; }
+    .experience-content > p { max-width: 580px; margin: 11px 0 22px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .feature-list { display: grid; gap: 10px; }
+    .feature-item {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--soft);
+    }
+    .feature-num {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      color: var(--brand-dark);
+      background: #fff;
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .feature-item strong { display: block; margin: 1px 0 3px; font-size: 13px; }
+    .feature-item small { display: block; color: var(--muted); font-size: 11px; line-height: 1.45; }
+
+    .journey-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .journey-card {
+      position: relative;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,.92);
+    }
+    .journey-card:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -12px;
+      top: 30px;
+      z-index: 2;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--brand-dark);
+      background: var(--mint);
+      font-weight: 900;
+    }
+    .journey-number { color: var(--brand); font-family: var(--display); font-size: 13px; font-weight: 700; }
+    .journey-card h3 { margin: 16px 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -.025em; }
+    .journey-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+    .faq-list { max-width: 860px; margin: 0 auto; display: grid; gap: 11px; }
+    details {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 6px 18px rgba(16,44,42,.035);
+    }
+    summary {
+      position: relative;
+      padding: 19px 55px 19px 20px;
+      list-style: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 19px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--brand-dark);
+      background: var(--mint);
+      font-family: var(--display);
+      font-size: 17px;
+      transition: transform .2s ease;
+    }
+    details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+    details p { margin: 0; padding: 0 20px 20px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+    .final-cta { padding-top: 0; }
+    .final-box {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 30px;
+      align-items: center;
+      padding: clamp(30px, 5vw, 52px);
+      border-radius: var(--radius-xl);
+      color: #fff;
+      background: linear-gradient(135deg, var(--dark), #173d39 63%, #0b756b);
+      box-shadow: var(--shadow);
+    }
+    .final-box::after {
+      content: "";
+      position: absolute;
+      width: 290px;
+      height: 290px;
+      right: -110px;
+      top: -150px;
+      border-radius: 50%;
+      background: rgba(240,181,45,.14);
+    }
+    .final-box h2 { max-width: 650px; color: #fff; font-size: clamp(31px, 4.4vw, 49px); }
+    .final-box p { max-width: 690px; margin: 13px 0 0; color: rgba(255,255,255,.74); font-size: 14px; line-height: 1.65; }
+    .final-actions { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; min-width: 230px; }
+    .final-actions .btn-secondary { color: #fff; border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.10); box-shadow: none; }
+
+    .legal {
+      padding: 34px 0 100px;
+      color: #667572;
+      font-size: 10px;
+      line-height: 1.75;
+    }
+    .legal-grid { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; }
+    .legal p { margin: 0 0 10px; }
+    .legal a { color: var(--brand-dark); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+    .footer-brand { white-space: nowrap; color: #536461; text-align: right; }
+
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 60;
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid rgba(220,231,228,.96);
+      border-radius: 18px;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 18px 50px rgba(16,44,42,.20);
+      backdrop-filter: blur(18px);
+    }
+    .mobile-bar .btn { min-height: 44px; flex: 1; padding: 10px 9px; font-size: 11px; }
+
+    .reveal { opacity: 1; transform: none; transition: opacity .45s ease, transform .45s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 1040px) {
+      .plans-grid { grid-template-columns: repeat(3, 1fr); }
+      .plan-card:nth-child(4), .plan-card:nth-child(5) { grid-column: span 1; }
+      .journey-grid { grid-template-columns: repeat(2, 1fr); }
+      .journey-card:nth-child(2)::after { display: none; }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        position: fixed;
+        inset: 77px 0 auto;
+        display: grid;
+        gap: 0;
+        padding: 12px 16px 20px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(251,253,253,.98);
+        box-shadow: var(--shadow-small);
+      }
+      .nav-links.open a { padding: 14px 4px; border-bottom: 1px solid var(--line); }
+      .menu-button { display: inline-flex; }
+      .nav-actions > .btn { display: none; }
+      .hero-grid, .experience-shell { grid-template-columns: 1fr; }
+      .hero { padding-top: 54px; }
+      .hero-copy { max-width: 720px; }
+      .hero-card { max-width: 650px; }
+      .experience-intro { padding-bottom: 36px; }
+      .final-box { grid-template-columns: 1fr; }
+      .final-actions { flex-direction: row; min-width: 0; }
+      .final-actions .btn { flex: 1; }
+      .mobile-bar { display: flex; }
+    }
+
+    @media (max-width: 690px) {
+      .container { width: min(100% - 22px, var(--max)); }
+      .nav { min-height: 68px; }
+      .logo { width: 105px; }
+      .nav-links.open { inset: 69px 0 auto; }
+      h1 { font-size: clamp(41px, 13vw, 58px); }
+      h1 span { white-space: normal; }
+      .hero-actions, .choice-grid, .plans-grid, .journey-grid { grid-template-columns: 1fr; }
+      .hero-actions { display: grid; }
+      .hero-actions .btn { width: 100%; }
+      .choice-grid { display: grid; }
+      .plans-grid { display: grid; }
+      .plan-card { padding: 22px; }
+      .plan-description { min-height: 0; }
+      .journey-card:not(:last-child)::after { display: none; }
+      .experience-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+      .experience-tab { border-radius: 12px; }
+      .final-actions { flex-direction: column; }
+      .legal-grid { grid-template-columns: 1fr; }
+      .footer-brand { text-align: left; }
+    }
+
+
+    /* Integrated brokerage calculator */
+    body {
+      background:
+        radial-gradient(circle at 7% 3%, rgba(7, 135, 123, 0.12), transparent 26%),
+        radial-gradient(circle at 94% 16%, rgba(78, 120, 152, 0.10), transparent 24%),
+        radial-gradient(circle at 12% 66%, rgba(184, 90, 76, 0.055), transparent 22%),
+        radial-gradient(circle at 90% 82%, rgba(166, 111, 0, 0.055), transparent 24%),
+        linear-gradient(180deg, #fbfdfd 0%, #f2f7f6 100%);
+    }
+    .section-white {
+      background: linear-gradient(135deg, rgba(237, 244, 251, .48), rgba(255, 255, 255, .82) 48%, rgba(255, 240, 237, .34));
+    }
+    .choice-card:not(.primary-choice) { background: linear-gradient(145deg, #fff, rgba(237, 244, 251, .58)); }
+    .plan-card:nth-child(2) .plan-badge { color: var(--blue); background: var(--blue-soft); }
+    .plan-card:nth-child(3) .plan-badge { color: var(--coral); background: var(--coral-soft); }
+    .plan-card:nth-child(4) .plan-badge { color: var(--brand-dark); background: var(--mint); }
+    .journey-card:nth-child(2) { background: linear-gradient(160deg, #fff, rgba(237,244,251,.64)); }
+    .journey-card:nth-child(3) { background: linear-gradient(160deg, #fff, rgba(255,240,237,.48)); }
+    .journey-card:nth-child(4) { background: linear-gradient(160deg, #fff, rgba(255,246,223,.58)); }
+
+    .section-calculator {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 8% 18%, rgba(78,120,152,.12), transparent 25%),
+        radial-gradient(circle at 92% 86%, rgba(240,181,45,.13), transparent 25%),
+        linear-gradient(180deg, rgba(232,245,242,.72), rgba(255,255,255,.86));
+      border-top: 1px solid rgba(220,231,228,.72);
+      border-bottom: 1px solid rgba(220,231,228,.72);
+    }
+    .section-calculator::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      left: -150px;
+      bottom: -170px;
+      border-radius: 50%;
+      background: rgba(184,90,76,.08);
+      pointer-events: none;
+    }
+    .calc-wrap { position: relative; max-width: 980px; margin: 0 auto; }
+    .calc-shell {
+      overflow: hidden;
+      border: 1px solid rgba(220,231,228,.98);
+      border-radius: var(--radius-xl);
+      background: rgba(255,255,255,.96);
+      box-shadow: var(--shadow);
+    }
+    .calc-panel { display: none; padding: clamp(25px, 5vw, 46px); animation: calcIn .36s ease both; }
+    .calc-panel.active { display: block; }
+    @keyframes calcIn { from { opacity: .25; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .calc-step-head { display: grid; grid-template-columns: 1fr 142px; gap: 30px; align-items: start; margin-bottom: 28px; }
+    .calc-step-kicker { margin: 0 0 7px; color: var(--brand-dark); font-size: 10px; font-weight: 800; letter-spacing: .10em; text-transform: uppercase; }
+    .calc-step-title { margin: 0; font-size: clamp(27px, 4vw, 39px); font-weight: 600; line-height: 1.08; letter-spacing: -.04em; }
+    .calc-step-copy { max-width: 650px; margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .calc-progress { padding-top: 5px; color: var(--muted); font-size: 10px; font-weight: 800; text-align: right; }
+    .calc-progress-track { overflow: hidden; height: 6px; margin-top: 9px; border-radius: 99px; background: #e9efed; }
+    .calc-progress-bar { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--brand), #20a796); }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .calc-field { display: grid; gap: 8px; }
+    .calc-field.full { grid-column: 1 / -1; }
+    .calc-field label { color: #354642; font-size: 12px; font-weight: 800; }
+    .calc-optional { color: var(--muted); font-size: 10px; font-weight: 600; }
+    .calc-field input, .calc-field select {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 15px;
+      border: 1px solid #d7e3e0;
+      border-radius: 14px;
+      outline: 0;
+      color: var(--ink);
+      background: #fff;
+      font: 650 14px var(--body);
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .calc-field select { cursor: pointer; }
+    .calc-field input:focus, .calc-field select:focus { border-color: rgba(7,135,123,.58); box-shadow: 0 0 0 4px rgba(7,135,123,.10); }
+    .calc-field input::placeholder { color: #9aa6a4; font-weight: 500; }
+    .calc-hint { color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .calc-money, .calc-mobile { position: relative; }
+    .calc-money::before {
+      content: "₹";
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      z-index: 1;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .calc-money input { padding-left: 34px; }
+    .calc-mobile-prefix {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      z-index: 1;
+      transform: translateY(-50%);
+      padding-right: 10px;
+      border-right: 1px solid var(--line);
+      color: #526361;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .calc-mobile input { padding-left: 60px; }
+    .calc-live-preview, .calc-input-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 20px;
+      padding: 15px 17px;
+      border: 1px solid rgba(78,120,152,.17);
+      border-radius: 15px;
+      background: var(--blue-soft);
+      color: #526361;
+      font-size: 11px;
+    }
+    .calc-live-preview strong, .calc-input-summary strong { color: var(--brand-deep); font-family: var(--display); font-size: 17px; font-weight: 650; text-align: right; }
+    .calc-input-summary { margin: 0 0 22px; border-color: rgba(7,135,123,.15); background: var(--mint); }
+    .calc-consent {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--soft);
+    }
+    .calc-consent input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--brand); }
+    .calc-consent label { color: var(--muted); font-size: 10px; font-weight: 600; line-height: 1.55; }
+    .calc-error { display: none; margin-top: 15px; padding: 11px 13px; border: 1px solid rgba(184,90,76,.22); border-radius: 12px; color: #8c4036; background: var(--coral-soft); font-size: 11px; font-weight: 700; }
+    .calc-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 24px; }
+    .calc-actions-right { display: flex; gap: 10px; }
+    .calc-link-button { padding: 8px 2px; border: 0; color: var(--brand-dark); background: transparent; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .calc-link-button:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .calc-recommendation {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(23px, 4vw, 34px);
+      border: 1px solid rgba(7,135,123,.20);
+      border-radius: 22px;
+      background: linear-gradient(140deg, var(--mint), #fff 66%);
+    }
+    .calc-recommendation.caution { border-color: rgba(166,111,0,.20); background: linear-gradient(140deg, var(--gold-soft), #fff 66%); }
+    .calc-recommendation.neutral { border-color: rgba(78,120,152,.20); background: linear-gradient(140deg, var(--blue-soft), #fff 66%); }
+    .calc-rec-label { margin: 0 0 8px; color: var(--brand-dark); font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .calc-rec-title { margin: 0; font-size: clamp(26px, 4vw, 39px); font-weight: 600; letter-spacing: -.04em; }
+    .calc-rec-copy { max-width: 790px; margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.67; }
+    .calc-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 17px; }
+    .calc-metric { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 17px; background: #fff; }
+    .calc-metric.blue { background: var(--blue-soft); border-color: rgba(78,120,152,.15); }
+    .calc-metric.mint { background: var(--mint); border-color: rgba(7,135,123,.14); }
+    .calc-metric.gold { background: var(--gold-soft); border-color: rgba(166,111,0,.15); }
+    .calc-metric.coral { background: var(--coral-soft); border-color: rgba(184,90,76,.15); }
+    .calc-metric-label { display: block; min-height: 31px; color: #5c6c69; font-size: 9px; font-weight: 800; line-height: 1.4; text-transform: uppercase; letter-spacing: .055em; }
+    .calc-metric-value { display: block; margin-top: 8px; font-family: var(--display); font-size: clamp(23px, 3vw, 31px); font-weight: 650; letter-spacing: -.035em; overflow-wrap: anywhere; }
+    .calc-metric-note { display: block; margin-top: 6px; color: var(--muted); font-size: 9px; line-height: 1.45; }
+    .calc-break-even { margin-top: 14px; padding: 14px 16px; border-left: 4px solid var(--brand); border-radius: 0 13px 13px 0; background: var(--soft); color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .calc-break-even strong { color: var(--ink); }
+    .calc-plan-section { margin-top: 20px; padding: 20px; border: 1px solid var(--line); border-radius: 21px; background: rgba(255,255,255,.82); }
+    .calc-plan-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 14px; }
+    .calc-plan-head h3 { margin: 0; font-size: 23px; font-weight: 600; letter-spacing: -.035em; }
+    .calc-plan-guidance { max-width: 360px; color: var(--muted); font-size: 10px; line-height: 1.5; text-align: right; }
+    .calc-plan-options { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+    .calc-plan-card { position: relative; min-width: 0; padding: 14px 12px; border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .calc-plan-card.is-recommended { transform: translateY(-3px); border-color: rgba(7,135,123,.52); box-shadow: 0 12px 28px rgba(7,135,123,.14); background: linear-gradient(180deg, #fff, var(--mint)); }
+    .calc-fit-badge { visibility: hidden; min-height: 20px; display: inline-flex; align-items: center; margin-bottom: 10px; padding: 4px 7px; border-radius: 999px; color: var(--brand-dark); background: var(--mint); font-size: 8px; font-weight: 800; text-transform: uppercase; }
+    .is-recommended .calc-fit-badge { visibility: visible; }
+    .calc-value-badge { float: right; margin-top: 1px; padding: 4px 7px; border-radius: 999px; color: var(--gold); background: var(--gold-soft); font-size: 8px; font-weight: 800; text-transform: uppercase; }
+    .calc-plan-duration { display: block; color: #536461; font-size: 9px; font-weight: 800; text-transform: uppercase; }
+    .calc-plan-price { display: inline-block; margin-top: 5px; font-family: var(--display); font-size: 21px; font-weight: 650; letter-spacing: -.03em; }
+    .calc-plan-gst { color: var(--muted); font-size: 8px; font-weight: 700; }
+    .calc-plan-desc { display: block; margin-top: 7px; color: var(--muted); font-size: 9px; line-height: 1.4; }
+    .calc-benefits { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-top: 13px; }
+    .calc-benefit { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 12px; color: #536461; background: var(--soft); font-size: 9px; font-weight: 750; }
+    .calc-benefit span { width: 24px; height: 24px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 8px; color: var(--brand-dark); background: #fff; font-size: 8px; }
+    .calc-result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-top: 20px; }
+    .calc-result-actions .calc-support { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
+    .calc-disclaimer { margin: 17px 0 0; padding-top: 15px; border-top: 1px solid var(--line); color: #778481; font-size: 9px; line-height: 1.65; }
+    .plan-card.calc-suggested-outline { border-color: rgba(7,135,123,.52); box-shadow: 0 18px 42px rgba(7,135,123,.13); }
+
+    @media (max-width: 900px) {
+      .calc-metrics { grid-template-columns: 1fr 1fr; }
+      .calc-plan-options { grid-template-columns: repeat(3,1fr); }
+      .calc-plan-card:nth-child(4), .calc-plan-card:nth-child(5) { grid-column: span 1; }
+    }
+    @media (max-width: 690px) {
+      .calc-panel { padding: 22px 17px; }
+      .calc-step-head { grid-template-columns: 1fr; gap: 13px; }
+      .calc-progress { max-width: 150px; padding: 0; text-align: left; }
+      .calc-grid, .calc-metrics, .calc-plan-options, .calc-benefits { grid-template-columns: 1fr; }
+      .calc-field.full, .calc-consent { grid-column: auto; }
+      .calc-live-preview, .calc-input-summary { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .calc-live-preview strong, .calc-input-summary strong { text-align: left; }
+      .calc-actions { align-items: stretch; flex-direction: column-reverse; }
+      .calc-actions-right, .calc-actions-right .btn { width: 100%; }
+      .calc-plan-head { align-items: flex-start; flex-direction: column; }
+      .calc-plan-guidance { text-align: left; }
+      .calc-result-actions { display: grid; }
+      .calc-result-actions .btn { width: 100%; }
+    }
+
+
+    /* Mobile-first hardening and app experience */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    a, button, input, select, summary { -webkit-tap-highlight-color: transparent; }
+    .legal, .legal * { overflow-wrap: anywhere; word-break: normal; }
+
+    .section-app {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 8% 18%, rgba(78,120,152,.13), transparent 27%),
+        radial-gradient(circle at 95% 82%, rgba(184,90,76,.09), transparent 28%),
+        linear-gradient(155deg, rgba(237,244,251,.72), rgba(255,255,255,.94) 48%, rgba(255,246,223,.55));
+      border-top: 1px solid rgba(220,231,228,.78);
+      border-bottom: 1px solid rgba(220,231,228,.78);
+    }
+    .app-intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+      gap: clamp(28px, 5vw, 62px);
+      align-items: center;
+    }
+    .app-copy { max-width: 470px; }
+    .app-copy h2 { margin: 0; font-size: clamp(33px, 4.5vw, 52px); line-height: 1.03; letter-spacing: -.048em; font-weight: 600; }
+    .app-copy > p { margin: 17px 0 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .app-points { display: grid; gap: 10px; margin-top: 24px; }
+    .app-point {
+      display: grid;
+      grid-template-columns: 34px minmax(0,1fr);
+      gap: 11px;
+      align-items: center;
+      padding: 11px 12px;
+      border: 1px solid rgba(220,231,228,.92);
+      border-radius: 14px;
+      background: rgba(255,255,255,.82);
+      color: #465855;
+      font-size: 12px;
+      font-weight: 750;
+      box-shadow: 0 8px 22px rgba(16,44,42,.045);
+    }
+    .app-point span:first-child {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      color: var(--brand-dark);
+      background: var(--mint);
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .app-point:nth-child(2) span:first-child { color: var(--blue); background: var(--blue-soft); }
+    .app-point:nth-child(3) span:first-child { color: var(--coral); background: var(--coral-soft); }
+
+    .app-slider-shell { min-width: 0; }
+    .app-slider-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .app-slider-label { color: #50615e; font-size: 11px; font-weight: 800; }
+    .app-arrow-group { display: flex; gap: 8px; }
+    .app-arrow {
+      width: 44px;
+      height: 44px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid rgba(7,135,123,.18);
+      border-radius: 14px;
+      color: var(--brand-dark);
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 8px 22px rgba(16,44,42,.07);
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, opacity .2s ease;
+    }
+    .app-arrow:hover { transform: translateY(-2px); background: var(--mint); }
+    .app-arrow:disabled { opacity: .35; cursor: default; transform: none; }
+    .app-slider {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(255px, 58%);
+      gap: 16px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: inline mandatory;
+      scroll-padding-inline: 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      padding: 2px 2px 14px;
+    }
+    .app-slider::-webkit-scrollbar { display: none; }
+    .app-slide {
+      min-width: 0;
+      scroll-snap-align: start;
+      padding: 16px;
+      border: 1px solid rgba(220,231,228,.95);
+      border-radius: 24px;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 16px 42px rgba(16,44,42,.09);
+    }
+    .app-slide:nth-child(2) { background: linear-gradient(155deg, #fff, rgba(237,244,251,.72)); }
+    .app-slide:nth-child(3) { background: linear-gradient(155deg, #fff, rgba(255,240,237,.55)); }
+    .app-slide:nth-child(4) { background: linear-gradient(155deg, #fff, rgba(255,246,223,.72)); }
+    .app-phone {
+      position: relative;
+      width: min(100%, 250px);
+      aspect-ratio: 9 / 18.6;
+      margin: 0 auto 17px;
+      padding: 10px;
+      border: 5px solid #172220;
+      border-radius: 34px;
+      background: #172220;
+      box-shadow: 0 20px 38px rgba(15,23,22,.19);
+    }
+    .app-phone::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      width: 76px;
+      height: 20px;
+      left: 50%;
+      top: 7px;
+      transform: translateX(-50%);
+      border-radius: 0 0 12px 12px;
+      background: #172220;
+    }
+    .app-screen-placeholder {
+      height: 100%;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      border-radius: 24px;
+      background:
+        linear-gradient(160deg, rgba(7,135,123,.15), rgba(255,255,255,.96) 34%, rgba(237,244,251,.82));
+    }
+    .app-screen-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 27px 13px 10px;
+      color: var(--brand-deep);
+      font-size: 9px;
+      font-weight: 900;
+    }
+    .app-screen-logo { width: 47px; height: 8px; border-radius: 99px; background: var(--brand); opacity: .8; }
+    .app-screen-content { display: grid; place-items: center; padding: 12px; text-align: center; }
+    .app-placeholder-inner {
+      width: 100%;
+      padding: 20px 12px;
+      border: 1px dashed rgba(7,135,123,.40);
+      border-radius: 18px;
+      color: var(--brand-dark);
+      background: rgba(255,255,255,.68);
+    }
+    .app-placeholder-inner strong { display: block; font: 600 18px/1.08 var(--display); letter-spacing: -.03em; }
+    .app-placeholder-inner small { display: block; margin-top: 7px; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .app-screen-nav { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; padding: 10px 11px 13px; }
+    .app-screen-nav span { height: 20px; border-radius: 7px; background: rgba(7,135,123,.10); }
+    .app-screen-nav span:first-child { background: rgba(7,135,123,.28); }
+    .app-slide-copy { min-height: 103px; }
+    .app-slide-copy span { display: inline-block; margin-bottom: 7px; color: var(--brand-dark); font-size: 9px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .app-slide-copy h3 { margin: 0; font-size: 22px; line-height: 1.08; letter-spacing: -.035em; font-weight: 600; }
+    .app-slide-copy p { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.58; }
+    .app-dots { display: flex; justify-content: center; gap: 7px; margin-top: 3px; }
+    .app-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 99px;
+      background: #cdd9d6;
+      cursor: pointer;
+      transition: width .2s ease, background .2s ease;
+    }
+    .app-dot.active { width: 24px; background: var(--brand); }
+    .app-note { margin: 14px 0 0; color: #788683; font-size: 9px; line-height: 1.55; text-align: center; }
+
+    .support-contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border: 1px solid rgba(7,135,123,.20);
+      border-radius: 15px;
+      color: #40524f;
+      background: linear-gradient(135deg, var(--mint), rgba(237,244,251,.80));
+      font-size: 11px;
+      line-height: 1.55;
+    }
+    .support-contact strong { color: var(--brand-deep); }
+    .support-contact a { color: var(--brand-dark); font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
+
+    .legal-company { color: #536461; font-size: 10px; line-height: 1.8; }
+    .legal-company strong { color: #334541; }
+
+    @media (max-width: 860px) {
+      .app-intro-grid { grid-template-columns: 1fr; }
+      .app-copy { max-width: 690px; }
+      .app-slider { grid-auto-columns: minmax(250px, 47%); }
+      .nav-links.open { max-height: calc(100dvh - 69px); overflow-y: auto; overscroll-behavior: contain; }
+    }
+
+    @media (max-width: 690px) {
+      html { scroll-padding-top: 76px; }
+      .section { padding-top: 62px; padding-bottom: 62px; }
+      .hero { padding: 46px 0 52px; }
+      .hero-grid { gap: 33px; }
+      .hero-card { padding: 20px 16px; border-radius: 22px; }
+      .hero-card h2 { font-size: 28px; }
+      .plan-switch { min-height: 58px; padding: 11px 10px; gap: 8px; }
+      .plan-switch-price { font-size: 16px; }
+      .btn { min-height: 48px; }
+      .calc-field input, .calc-field select { font-size: 16px; }
+      .calc-consent input { width: 22px; height: 22px; flex: 0 0 22px; }
+      .experience-tabs { grid-template-columns: 1fr; }
+      .app-slider-shell { width: calc(100vw - 22px); margin-left: calc((100% - (100vw - 22px))/2); }
+      .app-slider { grid-auto-columns: minmax(248px, 86vw); padding-right: 11px; }
+      .app-slider-controls { padding-right: 2px; }
+      .app-arrow { width: 46px; height: 46px; }
+      .app-slide { border-radius: 22px; padding: 14px; }
+      .app-phone { width: min(100%, 230px); }
+      .app-slide-copy { min-height: 0; }
+      .support-contact { align-items: flex-start; flex-direction: column; }
+      .legal { padding-bottom: calc(116px + env(safe-area-inset-bottom)); font-size: 10.5px; }
+      .mobile-bar { bottom: max(8px, env(safe-area-inset-bottom)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+      .final-box { padding: 26px 20px; border-radius: 24px; }
+    }
+
+    @media (max-width: 430px) {
+      .container { width: min(100% - 20px, var(--max)); }
+      h1 { font-size: clamp(38px, 12.2vw, 50px); line-height: 1.01; }
+      .hero-copy { font-size: 15px; line-height: 1.65; }
+      .section-head h2, .app-copy h2 { font-size: 32px; }
+      .section-head p { font-size: 13px; }
+      .plans-grid, .journey-grid, .choice-grid { gap: 12px; }
+      .plan-card, .choice-card, .journey-card { border-radius: 20px; }
+      .calc-shell { border-radius: 22px; }
+      .calc-panel { padding: 20px 14px; }
+      .calc-step-title { font-size: 28px; }
+      .calc-plan-card { padding: 16px 14px; }
+      .app-slider-shell { width: calc(100vw - 20px); }
+      .app-slider { grid-auto-columns: minmax(238px, 87vw); }
+      .app-slider-label { max-width: 170px; line-height: 1.35; }
+      .mobile-bar { left: 7px; right: 7px; gap: 6px; border-radius: 16px; }
+      .mobile-bar .btn { font-size: 10.5px; padding-inline: 7px; }
+    }
+
+    @media (max-width: 350px) {
+      h1 { font-size: 37px; }
+      .logo { width: 96px; }
+      .app-slider { grid-auto-columns: minmax(228px, 90vw); }
+      .mobile-bar .btn { font-size: 10px; }
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a class="logo-link" href="#top" aria-label="Geojit Traders Club home">
+        <img class="logo" src="https://www.geojit.com/HomeDesign/images/logo.png" alt="Geojit" />
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#brokerage-calculator">Calculator</a>
+        <a href="#plans">Plans</a>
+        <a href="#experience">Trading experience</a>
+        <a href="#app-experience">App experience</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-small js-calculator-link" href="#brokerage-calculator">Check Your Brokerage <span class="arrow">→</span></a>
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Geojit Traders Club</div>
+          <h1>Let your strategy decide. <span>Not brokerage.</span></h1>
+          <p class="hero-copy">Choose an Unlimited F&amp;O trading plan around the period you expect to trade—from one day to one year. Not sure what fits? Check your current brokerage first and decide with more clarity.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary js-calculator-link" href="#brokerage-calculator">Check Your Brokerage <span class="arrow">→</span></a>
+            <a class="btn btn-secondary js-account-link" href="https://hellolink.geojit.com/d/z4MeKrkbCG" data-plan="explore">Open Account &amp; Join Traders Club</a>
+          </div>
+
+          <div class="micro-trust" aria-label="Key benefits">
+            <span>Flexible plan durations</span>
+            <span>Clear pricing</span>
+            <span>Geojit tools, research &amp; support</span>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal" aria-label="Traders Club plan preview">
+          <p class="hero-card-label">Choose around your trading window</p>
+          <h2>Start small. Stay longer when it feels right.</h2>
+          <p class="hero-card-copy">Select a duration to view it in the plan section. You can compare your brokerage before making a commitment.</p>
+
+          <div class="plan-switcher">
+            <button class="plan-switch" type="button" data-scroll-plan="day">
+              <span><strong>Trade for a day</strong><small>For one selected active trading day</small></span>
+              <span class="plan-switch-price">₹99</span>
+            </button>
+            <button class="plan-switch" type="button" data-scroll-plan="week">
+              <span><strong>Plan for a week</strong><small>For a short active trading period</small></span>
+              <span class="plan-switch-price">₹500</span>
+            </button>
+            <button class="plan-switch" type="button" data-scroll-plan="month">
+              <span><strong>Trade through the month</strong><small>For regular monthly activity</small></span>
+              <span class="plan-switch-price">₹1,500</span>
+            </button>
+            <button class="plan-switch active" type="button" data-scroll-plan="six">
+              <span><strong>Stay consistent</strong><small>Six months at ₹1,000/month equivalent</small></span>
+              <span class="plan-switch-price">₹6,000</span>
+            </button>
+            <button class="plan-switch" type="button" data-scroll-plan="year">
+              <span><strong>Choose long-term value <span class="value-pill">More value</span></strong><small>About ₹834/month equivalent</small></span>
+              <span class="plan-switch-price">₹10,000</span>
+            </button>
+          </div>
+
+          <p class="hero-card-note">Prices shown are exclusive of GST. Statutory, exchange and other applicable charges continue.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-white" aria-labelledby="clarityTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Start with clarity</p>
+          <h2 id="clarityTitle">Take the route that feels right for you.</h2>
+          <p>You do not have to choose a plan immediately. Compare first, or move ahead if you already know what you need.</p>
+        </div>
+
+        <div class="choice-grid">
+          <article class="choice-card primary-choice reveal">
+            <div>
+              <div class="choice-icon">₹</div>
+              <h3>Not sure which plan suits you?</h3>
+              <p>Enter your current broker, approximate brokerage per order and monthly F&amp;O orders. The calculator will show an indicative comparison and the closest plan fit.</p>
+            </div>
+            <a class="btn btn-secondary js-calculator-link" href="#brokerage-calculator">Check My Brokerage <span class="arrow">→</span></a>
+          </article>
+
+          <article class="choice-card reveal">
+            <div>
+              <div class="choice-icon">01</div>
+              <h3>Already comfortable with a plan?</h3>
+              <p>Open your Geojit account and review the Traders Club plan details during the onboarding journey before making your final choice.</p>
+            </div>
+            <a class="btn btn-primary js-account-link" href="https://hellolink.geojit.com/d/z4MeKrkbCG" data-plan="explore">Open Account &amp; Explore Plans <span class="arrow">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="section section-calculator" id="brokerage-calculator" aria-labelledby="calculatorTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Brokerage Savings Calculator</p>
+          <h2 id="calculatorTitle">See what your current brokerage could mean for you.</h2>
+          <p>Three simple inputs create an indicative comparison. Before showing your result, we will ask for your contact details so Geojit can help you continue from the estimate.</p>
+        </div>
+
+        <div class="calc-wrap reveal">
+          <div class="calc-shell" aria-live="polite">
+            <section class="calc-panel active" id="tcPatternPanel" aria-labelledby="tcPatternTitle">
+              <div class="calc-step-head">
+                <div>
+                  <p class="calc-step-kicker">Step 1</p>
+                  <h3 class="calc-step-title" id="tcPatternTitle">Tell us about your trading pattern</h3>
+                  <p class="calc-step-copy">An approximate answer is enough. You can review it before seeing the estimate.</p>
+                </div>
+                <div class="calc-progress" aria-label="Step 1 of 3"><span>1 of 3</span><div class="calc-progress-track"><div class="calc-progress-bar" style="width:33.33%"></div></div></div>
+              </div>
+
+              <form id="tcCalcForm" novalidate>
+                <div class="calc-grid">
+                  <div class="calc-field full">
+                    <label for="tcBroker">Who is your current broker?</label>
+                    <select id="tcBroker" name="broker" required>
+                      <option value="">Select a broker</option>
+                      <option>Zerodha</option><option>Groww</option><option>Angel One</option><option>Upstox</option>
+                      <option>ICICI Direct</option><option>HDFC Securities</option><option>Kotak Securities</option>
+                      <option>Sharekhan</option><option>Motilal Oswal</option><option>Other</option>
+                    </select>
+                  </div>
+                  <div class="calc-field">
+                    <label for="tcBrokerage">Approx. brokerage per order</label>
+                    <div class="calc-money"><input id="tcBrokerage" name="brokerage" type="number" inputmode="decimal" min="0.01" max="1000" step="0.01" value="20" required /></div>
+                    <span class="calc-hint">Brokerage only, excluding taxes and statutory charges.</span>
+                  </div>
+                  <div class="calc-field">
+                    <label for="tcOrders">F&amp;O orders in a typical month</label>
+                    <input id="tcOrders" name="orders" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="Example: 250" required />
+                    <span class="calc-hint">Include both buy and sell orders.</span>
+                  </div>
+                </div>
+                <div class="calc-live-preview" aria-live="polite"><span>Your indicative current monthly brokerage</span><strong id="tcLiveMonthly">Add your order count</strong></div>
+                <div class="calc-error" id="tcPatternError" role="alert"></div>
+                <div class="calc-actions">
+                  <button class="calc-link-button" type="button" id="tcSampleBtn">Use an example</button>
+                  <div class="calc-actions-right"><button class="btn btn-primary" type="submit">Continue <span class="arrow">→</span></button></div>
+                </div>
+              </form>
+            </section>
+
+            <section class="calc-panel" id="tcLeadPanel" aria-labelledby="tcLeadTitle">
+              <div class="calc-step-head">
+                <div>
+                  <p class="calc-step-kicker">Step 2</p>
+                  <h3 class="calc-step-title" id="tcLeadTitle">Your estimate is almost ready</h3>
+                  <p class="calc-step-copy">Share a few details to view your result. We will use them to help you continue with this estimate and related Geojit services.</p>
+                </div>
+                <div class="calc-progress" aria-label="Step 2 of 3"><span>2 of 3</span><div class="calc-progress-track"><div class="calc-progress-bar" style="width:66.66%"></div></div></div>
+              </div>
+              <div class="calc-input-summary"><span>Your inputs</span><strong id="tcInputSummary">—</strong></div>
+              <form id="tcLeadForm" novalidate>
+                <div class="calc-grid">
+                  <div class="calc-field"><label for="tcFullName">Your name</label><input id="tcFullName" name="fullName" type="text" autocomplete="name" maxlength="80" placeholder="Enter your name" required /></div>
+                  <div class="calc-field"><label for="tcMobile">Mobile number</label><div class="calc-mobile"><span class="calc-mobile-prefix">+91</span><input id="tcMobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit number" required /></div></div>
+                  <div class="calc-field full"><label for="tcEmail">Email address <span class="calc-optional">(optional)</span></label><input id="tcEmail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="name@example.com" /></div>
+                  <div class="calc-consent"><input id="tcConsent" name="consent" type="checkbox" required /><label for="tcConsent">I agree to be contacted by Geojit about this estimate, account opening and Traders Club. I can opt out of future communication at any time.</label></div>
+                </div>
+                <div class="calc-error" id="tcLeadError" role="alert"></div>
+                <div class="calc-actions">
+                  <button class="calc-link-button" type="button" id="tcBackToPattern">Review my answers</button>
+                  <div class="calc-actions-right"><button class="btn btn-primary" type="submit" id="tcResultBtn">Show my estimate</button></div>
+                </div>
+              </form>
+            </section>
+
+            <section class="calc-panel" id="tcResultPanel" aria-labelledby="tcResultTitle">
+              <div class="calc-step-head">
+                <div>
+                  <p class="calc-step-kicker">Your estimate</p>
+                  <h3 class="calc-step-title" id="tcResultTitle">A clearer way to compare</h3>
+                  <p class="calc-step-copy" id="tcGreeting">Here is what your inputs suggest.</p>
+                </div>
+                <div class="calc-progress" aria-label="Step 3 of 3"><span>3 of 3</span><div class="calc-progress-track"><div class="calc-progress-bar" style="width:100%"></div></div></div>
+              </div>
+
+              <div class="calc-recommendation" id="tcRecommendationBox">
+                <p class="calc-rec-label" id="tcRecLabel">Based on your inputs</p>
+                <h3 class="calc-rec-title" id="tcRecTitle">A Traders Club plan may suit you</h3>
+                <p class="calc-rec-copy" id="tcRecCopy"></p>
+              </div>
+
+              <div class="calc-metrics">
+                <div class="calc-metric blue"><span class="calc-metric-label">Estimated current monthly brokerage</span><strong class="calc-metric-value" id="tcCurrentMonthly">₹0</strong><span class="calc-metric-note">Based on the details you entered</span></div>
+                <div class="calc-metric mint"><span class="calc-metric-label">6-month plan monthly equivalent</span><strong class="calc-metric-value">₹1,000</strong><span class="calc-metric-note">₹6,000 + GST upfront for 180 days</span></div>
+                <div class="calc-metric gold"><span class="calc-metric-label">Potential monthly saving</span><strong class="calc-metric-value" id="tcMonthlySaving">₹0</strong><span class="calc-metric-note">Indicative comparison with the 6-month plan</span></div>
+                <div class="calc-metric coral"><span class="calc-metric-label">Potential saving over 180 days</span><strong class="calc-metric-value" id="tcSixMonthSaving">₹0</strong><span class="calc-metric-note">Before GST and other applicable charges</span></div>
+              </div>
+
+              <div class="calc-break-even" id="tcBreakEven"></div>
+
+              <section class="calc-plan-section" aria-labelledby="tcPlanOptionsTitle">
+                <div class="calc-plan-head"><div><p class="calc-step-kicker">Traders Club plan options</p><h3 id="tcPlanOptionsTitle">Choose the flexibility that feels right</h3></div><span class="calc-plan-guidance" id="tcPlanGuidance">We have highlighted the closest fit based on the activity you entered.</span></div>
+                <div class="calc-plan-options">
+                  <article class="calc-plan-card" id="tcPlanDay" data-calc-plan="day"><span class="calc-fit-badge">Closest fit</span><span class="calc-plan-duration">1 Day</span><strong class="calc-plan-price">₹99</strong><span class="calc-plan-gst"> + GST</span><span class="calc-plan-desc">For one selected active trading day</span></article>
+                  <article class="calc-plan-card" id="tcPlanWeek" data-calc-plan="week"><span class="calc-fit-badge">Closest fit</span><span class="calc-plan-duration">1 Week</span><strong class="calc-plan-price">₹500</strong><span class="calc-plan-gst"> + GST</span><span class="calc-plan-desc">For a short active trading period</span></article>
+                  <article class="calc-plan-card" id="tcPlanMonth" data-calc-plan="month"><span class="calc-fit-badge">Closest fit</span><span class="calc-plan-duration">1 Month</span><strong class="calc-plan-price">₹1,500</strong><span class="calc-plan-gst"> + GST</span><span class="calc-plan-desc">For regular monthly activity</span></article>
+                  <article class="calc-plan-card" id="tcPlanSix" data-calc-plan="six"><span class="calc-fit-badge">Closest fit</span><span class="calc-plan-duration">6 Months</span><strong class="calc-plan-price">₹6,000</strong><span class="calc-plan-gst"> + GST</span><span class="calc-plan-desc">₹1,000 per month equivalent</span></article>
+                  <article class="calc-plan-card" id="tcPlanYear" data-calc-plan="year"><span class="calc-fit-badge">Closest fit</span><span class="calc-value-badge">More value</span><span class="calc-plan-duration">1 Year</span><strong class="calc-plan-price">₹10,000</strong><span class="calc-plan-gst"> + GST</span><span class="calc-plan-desc">About ₹834 per month equivalent</span></article>
+                </div>
+                <div class="calc-benefits" aria-label="Additional Geojit benefits"><div class="calc-benefit"><span>01</span>Advanced trading features</div><div class="calc-benefit"><span>02</span>Research and market insights</div><div class="calc-benefit"><span>03</span>Exclusive support when you need help</div></div>
+              </section>
+
+              <div class="calc-result-actions">
+                <a class="btn btn-primary" id="tcCalcPrimaryCta" href="https://hellolink.geojit.com/d/z4MeKrkbCG">Open Account &amp; Join Traders Club <span class="arrow">→</span></a>
+                <a class="btn btn-secondary" href="#plans">Review All Plan Details</a>
+                <button class="calc-link-button" type="button" id="tcRecalculateBtn">Change my inputs</button>
+                <p class="calc-support" id="tcCtaSupport">You can review complete plan details before choosing what works for you.</p>
+              </div>
+              <p class="calc-disclaimer">This calculator provides an indicative brokerage comparison and does not guarantee savings. GST, exchange charges, statutory levies and other applicable charges are excluded and continue to apply. The recommendation is based only on the brokerage and order details entered and does not assess whether F&amp;O trading is suitable for you.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="plans" aria-labelledby="plansTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Flexible Traders Club plans</p>
+          <h2 id="plansTitle">Unlimited F&amp;O plans for a day, a week, a month or longer.</h2>
+          <p>Your trading activity may change. Select a duration that matches the period you expect to trade, without taking on more commitment than you need.</p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card reveal" id="plan-day" data-card-plan="day">
+            <span class="plan-badge">Low commitment</span>
+            <span class="plan-duration">1 Day</span>
+            <div class="plan-price-row"><strong class="plan-price">₹99</strong><span class="plan-gst">+ GST</span></div>
+            <p class="plan-description">For a selected active trading day or a market opportunity you want to act on.</p>
+            <div class="plan-equivalent">A simple way to experience the plan before choosing a longer duration.</div>
+            <a class="btn btn-secondary btn-small js-account-link" href="https://hellolink.geojit.com/d/z4MeKrkbCG" data-plan="day">Choose 1 Day <span class="arrow">→</span></a>
+          </article>
+
+          <article class="plan-card reveal" id="plan-week" data-card-plan="week">
+            <span class="plan-badge">Short window</span>
+            <span class="plan-duration">1 Week</span>
+            <div class="plan-price-row"><strong class="plan-price">₹500</strong><span class="plan-gst">+ GST</span></div>
+            <p class="plan-description">For an active week when you expect to trade more frequently than usual.</p>
+            <div class="plan-equivalent">Useful when your trading activity is concentrated within a short period.</div>
+            <a class="btn btn-secondary btn-small js-account-link" href="https://hellolink.geojit.com/d/z4MeKrkbCG" data-plan="week">Choose 1 Week <span class="arrow">→</span></a>
+          </article>
+
+          <article class="plan-card reveal" id="plan-month" data-card-plan="month">
+            <span class="plan-badge">Monthly flexibility</span>
+            <span class="plan-duration">1 Month</span>
+            <div class="plan-price-row"><strong class="plan-price">₹1,500</strong><span class="plan-gst">+ GST</span></div>
+            <p class="plan-description">For regular activity through the month, without committing for a longer period.</p>
+            <div class="plan-equivalent">A practical middle path when you prefer to review your needs month by month.</div>
+            <a class="btn btn-secondary btn-small js-account-link" href="https://hellolink.geojit.com/d/z4MeKrkbCG" data-plan="month">Choose 1 Month <span class="arrow">→</span></a>
+          </article>
+
+          <article class="plan-card reveal" id="plan-six" data-card-plan="six">
+            <span class="plan-badge">For regular traders</span>
+            <span class="plan-duration">6 Months</span>
+            <div class="plan-price-row"><strong class="plan-price">₹6,000</strong><span class="plan-gst">+ GST</span></div>
+            <p class="plan-description">For consistent F&amp;O activity across a longer period with a predictable plan cost.</p>
+            <div class="plan-equivalent">Equivalent to ₹1,000 per month when paid upfront for six months.</div>
+            <a class="btn btn-primary btn-small js-account-link" href="https://hellolink.geojit.com/d/z4MeKrkbCG" data-plan="six">Choose 6 Months <span class="arrow">→</span></a>
+          </article>
+
+          <article class="plan-card featured reveal" id="plan-year" data-card-plan="year">
+            <span class="plan-badge gold">More value</span>
+            <span class="plan-duration">1 Year</span>
+            <div class="plan-price-row"><strong class="plan-price">₹10,000</strong><span class="plan-gst">+ GST</span></div>
+            <p class="plan-description">For traders seeking longer-term continuity and the lowest equivalent monthly plan cost.</p>
+            <div class="plan-equivalent">About ₹834 per month equivalent across the year.</div>
+            <a class="btn btn-dark btn-small js-account-link" href="https://hellolink.geojit.com/d/z4MeKrkbCG" data-plan="year">Choose 1 Year <span class="arrow">→</span></a>
+          </article>
+        </div>
+
+        <p class="plans-note">Plan suitability depends on your trading frequency, active trading days and preferred commitment period. Use the brokerage calculator for an indicative comparison. Plan access, eligible segments and benefits are subject to current eligibility and terms.</p>
+      </div>
+    </section>
+
+    <section class="section section-white" id="experience" aria-labelledby="experienceTitle">
+      <div class="container">
+        <div class="experience-shell reveal">
+          <div class="experience-intro">
+            <p class="kicker">Beyond the plan</p>
+            <h2 id="experienceTitle">A trading experience backed by more than brokerage.</h2>
+            <p>Pricing may start the conversation. Platform confidence, useful insights and support help you decide whether Geojit is right for you.</p>
+            <a class="btn btn-secondary" href="#experienceDetails" id="exploreExperience">Explore the Trading Experience <span class="arrow">→</span></a>
+          </div>
+
+          <div class="experience-panel" id="experienceDetails">
+            <div class="experience-tabs" role="tablist" aria-label="Trading experience areas">
+              <button class="experience-tab active" type="button" role="tab" aria-selected="true" data-experience="features">Advanced features</button>
+              <button class="experience-tab" type="button" role="tab" aria-selected="false" data-experience="research">Research &amp; insights</button>
+              <button class="experience-tab" type="button" role="tab" aria-selected="false" data-experience="support">Exclusive support</button>
+            </div>
+            <div class="experience-content" id="experienceContent" aria-live="polite"></div>
+            <div class="support-contact support-contact-static" aria-label="Exclusive support contact">
+              <span><strong>Exclusive support</strong><br />Connect with the dedicated desk when you need assistance.</span>
+              <span><a href="tel:+914846193205">0484-619 3205</a> &nbsp;or&nbsp; <a href="mailto:cded@geojit.com">cded@geojit.com</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section section-app" id="app-experience" aria-labelledby="appExperienceTitle">
+      <div class="container">
+        <div class="app-intro-grid">
+          <div class="app-copy reveal">
+            <p class="kicker">Inside the app</p>
+            <h2 id="appExperienceTitle">See how the trading experience can come together.</h2>
+            <p>Explore key moments in the Geojit trading app before you decide. The cards below are ready for approved product screenshots, so users can understand the experience with minimal reading.</p>
+            <div class="app-points" aria-label="App experience highlights">
+              <div class="app-point"><span>01</span><div>Clear market and watchlist views</div></div>
+              <div class="app-point"><span>02</span><div>Simple order and position journeys</div></div>
+              <div class="app-point"><span>03</span><div>Research, insights and support access</div></div>
+            </div>
+          </div>
+
+          <div class="app-slider-shell reveal">
+            <div class="app-slider-controls">
+              <span class="app-slider-label">Swipe through the app experience</span>
+              <div class="app-arrow-group" aria-label="App screenshot controls">
+                <button class="app-arrow" id="appPrev" type="button" aria-label="Previous app screen">←</button>
+                <button class="app-arrow" id="appNext" type="button" aria-label="Next app screen">→</button>
+              </div>
+            </div>
+
+            <div class="app-slider" id="appSlider" tabindex="0" aria-label="Geojit app screenshot previews">
+              <article class="app-slide" data-app-slide="0">
+                <div class="app-phone" aria-label="Market overview screenshot placeholder">
+                  <div class="app-screen-placeholder">
+                    <div class="app-screen-top"><span class="app-screen-logo"></span><span>9:41</span></div>
+                    <div class="app-screen-content"><div class="app-placeholder-inner"><strong>Market overview</strong><small>Place the approved home or market screen screenshot here.</small></div></div>
+                    <div class="app-screen-nav"><span></span><span></span><span></span><span></span></div>
+                  </div>
+                </div>
+                <div class="app-slide-copy"><span>Screen 01</span><h3>Start with the market view.</h3><p>Help traders see key market information and move towards the action they need without unnecessary clutter.</p></div>
+              </article>
+
+              <article class="app-slide" data-app-slide="1">
+                <div class="app-phone" aria-label="F&O tools screenshot placeholder">
+                  <div class="app-screen-placeholder">
+                    <div class="app-screen-top"><span class="app-screen-logo"></span><span>9:41</span></div>
+                    <div class="app-screen-content"><div class="app-placeholder-inner"><strong>F&amp;O tools</strong><small>Place the approved scanner, chain or watchlist screenshot here.</small></div></div>
+                    <div class="app-screen-nav"><span></span><span></span><span></span><span></span></div>
+                  </div>
+                </div>
+                <div class="app-slide-copy"><span>Screen 02</span><h3>Find the relevant view faster.</h3><p>Show how watchlists, F&amp;O tools and selected market-activity views support a more focused workflow.</p></div>
+              </article>
+
+              <article class="app-slide" data-app-slide="2">
+                <div class="app-phone" aria-label="Order journey screenshot placeholder">
+                  <div class="app-screen-placeholder">
+                    <div class="app-screen-top"><span class="app-screen-logo"></span><span>9:41</span></div>
+                    <div class="app-screen-content"><div class="app-placeholder-inner"><strong>Order journey</strong><small>Place the approved order-entry or position screen screenshot here.</small></div></div>
+                    <div class="app-screen-nav"><span></span><span></span><span></span><span></span></div>
+                  </div>
+                </div>
+                <div class="app-slide-copy"><span>Screen 03</span><h3>Review before you place an order.</h3><p>Use an approved product screen to demonstrate a clear order journey and the information available before confirmation.</p></div>
+              </article>
+
+              <article class="app-slide" data-app-slide="3">
+                <div class="app-phone" aria-label="Research and support screenshot placeholder">
+                  <div class="app-screen-placeholder">
+                    <div class="app-screen-top"><span class="app-screen-logo"></span><span>9:41</span></div>
+                    <div class="app-screen-content"><div class="app-placeholder-inner"><strong>Research &amp; support</strong><small>Place the approved research, insight or help screen screenshot here.</small></div></div>
+                    <div class="app-screen-nav"><span></span><span></span><span></span><span></span></div>
+                  </div>
+                </div>
+                <div class="app-slide-copy"><span>Screen 04</span><h3>Keep insights and help within reach.</h3><p>Introduce eligible research, market context and support touchpoints as part of the wider Geojit experience.</p></div>
+              </article>
+            </div>
+
+            <div class="app-dots" id="appDots" aria-label="Choose an app screen">
+              <button class="app-dot active" type="button" data-app-dot="0" aria-label="View app screen 1" aria-current="true"></button>
+              <button class="app-dot" type="button" data-app-dot="1" aria-label="View app screen 2"></button>
+              <button class="app-dot" type="button" data-app-dot="2" aria-label="View app screen 3"></button>
+              <button class="app-dot" type="button" data-app-dot="3" aria-label="View app screen 4"></button>
+            </div>
+            <p class="app-note">Screenshot areas are placeholders. Replace them with approved product screens before publishing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works" aria-labelledby="journeyTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">A simple path forward</p>
+          <h2 id="journeyTitle">Compare, explore and choose at your pace.</h2>
+          <p>The experience is designed to help you understand the economics first and build confidence before committing to a plan.</p>
+        </div>
+
+        <div class="journey-grid">
+          <article class="journey-card reveal"><span class="journey-number">01</span><h3>Check your brokerage</h3><p>See an indicative estimate based on your current brokerage and monthly order count.</p></article>
+          <article class="journey-card reveal"><span class="journey-number">02</span><h3>Review the plan fit</h3><p>Compare the suggested option with shorter and longer Traders Club durations.</p></article>
+          <article class="journey-card reveal"><span class="journey-number">03</span><h3>Open your account</h3><p>Continue to Geojit onboarding when you are comfortable moving ahead.</p></article>
+          <article class="journey-card reveal"><span class="journey-number">04</span><h3>Explore and activate</h3><p>Review the platform and applicable plan details before completing activation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="faq" aria-labelledby="faqTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Helpful answers</p>
+          <h2 id="faqTitle">What you may want to know before deciding.</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details open>
+            <summary>How do I know which Traders Club plan may suit me?</summary>
+            <p>Your current brokerage, monthly F&amp;O order count and the number of days you actively trade are useful starting points. The brokerage calculator provides an indicative comparison and highlights the closest plan fit. It is fine to choose a shorter duration when you prefer less commitment.</p>
+          </details>
+          <details>
+            <summary>Are GST and statutory charges included in the plan price?</summary>
+            <p>No. The displayed plan prices are exclusive of GST. Exchange transaction charges, statutory levies, taxes and other applicable charges continue as per prevailing rules and the plan terms.</p>
+          </details>
+          <details>
+            <summary>Does “unlimited F&amp;O trading” mean zero brokerage?</summary>
+            <p>No. Eligible online F&amp;O trades under the selected plan are charged at one paise per contract note. It should not be understood as zero brokerage. Other applicable charges continue.</p>
+          </details>
+          <details>
+            <summary>Can I open an account before choosing a plan?</summary>
+            <p>Yes. You can start the Geojit account-opening journey and review the relevant plan information before making your final selection. Availability and activation remain subject to eligibility and the current terms.</p>
+          </details>
+          <details>
+            <summary>Are all features available with every plan?</summary>
+            <p>Feature access may vary based on the selected plan, eligibility and the prevailing campaign terms. Please review the latest plan details and terms before activation.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section final-cta">
+      <div class="container">
+        <div class="final-box reveal">
+          <div>
+            <p class="kicker" style="color:#8cd7cd;">Your next step</p>
+            <h2>Calculate first, or continue when you are ready.</h2>
+            <p>There is no need to rush the decision. Understand your current brokerage, compare the plan options and choose a path that feels suitable for your trading pattern.</p>
+          </div>
+          <div class="final-actions">
+            <a class="btn btn-primary js-calculator-link" href="#brokerage-calculator">Check Your Brokerage <span class="arrow">→</span></a>
+            <a class="btn btn-secondary js-account-link" href="https://hellolink.geojit.com/d/z4MeKrkbCG" data-plan="explore">Open Account &amp; Join Traders Club</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="legal">
+    <div class="container legal-grid">
+      <div class="legal-company">
+        <p><strong>Geojit Investments Limited.</strong> Registered Office: 7th Floor, 34/659-P, Civil Line Road, Padivattom, Kochi - 682024. Phone: <a href="tel:+914846193200">+91 0484-6193200</a>, Website: <a href="https://www.geojit.com/gil" target="_blank" rel="noopener">www.geojit.com/gil</a>. For investor queries: <a href="mailto:customercare@geojit.com">customercare@geojit.com</a>. For grievances: <a href="mailto:grievances@geojit.com">grievances@geojit.com</a>. For compliance officer: <a href="mailto:compliance@geojit.com">compliance@geojit.com</a>.</p>
+        <p>Corporate Identity Number: U66110KL2023PLC080586. SEBI Registration Nos: Stock Broker: INZ000318938, Depository Participant: IN-DP-781-2024, Research Entity: INH000019567. Member NSE: TM ID 13372, BSE: TM ID 328, MCX: TM ID 55920, NCDEX: TMID 1243.</p>
+        <p>Investment in securities market are subject to market risks, read all the related documents carefully before investing. There is no guarantee of returns. Brokerage shall not exceed SEBI-prescribed limits. Image is AI generated and is intended for illustration purposes only. * T &amp; C Apply.</p>
+        <p><strong>Traders Club information:</strong> Plan prices are exclusive of GST. Eligible online F&amp;O trades under the plan are charged at one paise per contract note. Statutory levies, exchange transaction charges, taxes and other applicable charges continue. Plan availability, eligible segments, features and activation are subject to eligibility and the prevailing <a href="https://www.geojit.com/TandC-traders-club-plan" target="_blank" rel="noopener">terms and conditions</a>. Trading in derivatives involves substantial risk and may not be suitable for all investors.</p>
+      </div>
+      <div class="footer-brand"><strong>Geojit Traders Club</strong><br />© <span id="year"></span> Geojit Investments Limited<br /><small>Mobile-complete build</small></div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Quick actions">
+    <a class="btn btn-primary js-calculator-link" href="#brokerage-calculator">Check Brokerage</a>
+    <a class="btn btn-secondary js-account-link" href="https://hellolink.geojit.com/d/z4MeKrkbCG" data-plan="explore">Open Account</a>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const HELLO_URL = "https://hellolink.geojit.com/d/z4MeKrkbCG";
+      const PLAN_LABELS = {
+        explore: "Explore Traders Club plans",
+        day: "1 Day",
+        week: "1 Week",
+        month: "1 Month",
+        six: "6 Months",
+        year: "1 Year"
+      };
+
+      const experienceData = {
+        features: {
+          title: "Tools that support the way active traders work.",
+          copy: "Explore selected trading features and market-activity tools designed to make the platform easier to use and information easier to access.",
+          items: [
+            ["01", "F&O tools and scanners", "Identify relevant market activity such as volume, price movement and open-interest changes, where available."],
+            ["02", "Platform-led trading experience", "Access watchlists, order journeys and trading utilities within the Geojit ecosystem."],
+            ["03", "Trading discipline insights", "Review selected activity and behaviour insights that can support greater awareness of your own trading pattern."]
+          ]
+        },
+        research: {
+          title: "Research and market context when you need it.",
+          copy: "Bring useful market information closer to your trading routine without overwhelming you with unnecessary detail.",
+          items: [
+            ["01", "Research access", "Use eligible Geojit research and market insights as an additional input to your own decision-making process."],
+            ["02", "Market Pulse", "Start the day with a concise view of important market movements, sectors and cues, where offered."],
+            ["03", "Learning sessions", "Access selected trader-focused sessions that explain tools, processes and market concepts more clearly."]
+          ]
+        },
+        support: {
+          title: "Support that respects the urgency of a trading day.",
+          copy: "Get access to the applicable support experience when you need help understanding the platform, process or plan.",
+          items: [
+            ["01", "Priority assistance", "Reach the applicable support channel for platform and service-related help, subject to plan eligibility."],
+            ["02", "Guided onboarding", "Receive clearer help as you open the account, explore the platform and review the plan."],
+            ["03", "Plan clarity", "Understand duration, pricing, applicable charges and activation conditions before you decide."]
+          ]
+        }
+      };
+
+      const getCampaignParams = () => {
+        const source = new URLSearchParams(window.location.search);
+        const allowed = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid", "crm_campaign"];
+        const params = {};
+        allowed.forEach((key) => {
+          const value = source.get(key);
+          if (value) params[key] = value.slice(0, 180);
+        });
+        return params;
+      };
+
+      const buildUrl = (base, additions = {}) => {
+        const url = new URL(base, window.location.href);
+        const campaign = getCampaignParams();
+        Object.entries(campaign).forEach(([key, value]) => url.searchParams.set(key, value));
+        Object.entries(additions).forEach(([key, value]) => {
+          if (value) url.searchParams.set(key, value);
+        });
+        return url.toString();
+      };
+
+      const track = (eventName, attributes = {}) => {
+        const payload = { event: eventName, ...attributes };
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(payload);
+        try {
+          if (window.Moengage && typeof window.Moengage.track_event === "function") {
+            window.Moengage.track_event(eventName, attributes);
+          } else if (window.Moengage && typeof window.Moengage.trackEvent === "function") {
+            window.Moengage.trackEvent(eventName, attributes);
+          }
+        } catch (error) {
+          console.warn("Tracking unavailable", error);
+        }
+      };
+
+      document.querySelectorAll(".js-calculator-link").forEach((link) => {
+        link.href = "#brokerage-calculator";
+        link.addEventListener("click", () => track("Traders_Club_Check_Brokerage", { button_text: link.textContent.trim(), destination: "in_page_calculator" }));
+      });
+
+      document.querySelectorAll(".js-account-link").forEach((link) => {
+        const plan = link.dataset.plan || "explore";
+        link.href = buildUrl(HELLO_URL, {
+          traders_club_plan: plan,
+          traders_club_plan_label: PLAN_LABELS[plan] || plan,
+          utm_content: `traders_club_${plan}`
+        });
+        link.addEventListener("click", () => track("Traders_Club_Open_Account", {
+          selected_plan: plan,
+          selected_plan_label: PLAN_LABELS[plan] || plan,
+          button_text: link.textContent.trim()
+        }));
+      });
+
+
+
+      /* Integrated calculator journey */
+      const tc$ = (id) => document.getElementById(id);
+      const TC_PLAN_MONTHLY = 1000;
+      const TC_PLAN_180 = 6000;
+      const TC_DAY_PLAN = 99;
+      const TC_PLAN_OPTIONS = {
+        day: { key: "day", label: "1-day plan", cardId: "tcPlanDay", pageCardId: "plan-day" },
+        week: { key: "week", label: "1-week plan", cardId: "tcPlanWeek", pageCardId: "plan-week" },
+        month: { key: "month", label: "1-month plan", cardId: "tcPlanMonth", pageCardId: "plan-month" },
+        six: { key: "six", label: "6-month plan", cardId: "tcPlanSix", pageCardId: "plan-six" },
+        year: { key: "year", label: "1-year plan", cardId: "tcPlanYear", pageCardId: "plan-year" }
+      };
+      const tcPanels = [tc$("tcPatternPanel"), tc$("tcLeadPanel"), tc$("tcResultPanel")];
+      const tcCalcForm = tc$("tcCalcForm");
+      const tcLeadForm = tc$("tcLeadForm");
+      const tcBroker = tc$("tcBroker");
+      const tcBrokerage = tc$("tcBrokerage");
+      const tcOrders = tc$("tcOrders");
+      const tcFullName = tc$("tcFullName");
+      const tcMobile = tc$("tcMobile");
+      const tcEmail = tc$("tcEmail");
+      const tcConsent = tc$("tcConsent");
+      let tcCalculation = null;
+      let tcLeadPayload = null;
+
+      const tcFormatINR = (value) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Math.round(Number(value) || 0));
+      const tcShowPanel = (panel) => {
+        tcPanels.forEach((item) => item.classList.remove("active"));
+        panel.classList.add("active");
+        requestAnimationFrame(() => document.getElementById("brokerage-calculator").scrollIntoView({ behavior: "smooth", block: "start" }));
+      };
+      const tcShowError = (element, message) => { element.textContent = message; element.style.display = "block"; };
+      const tcClearError = (element) => { element.textContent = ""; element.style.display = "none"; };
+      const tcInputs = () => ({ broker: tcBroker.value.trim(), perOrder: Number(tcBrokerage.value), monthlyOrders: Number(tcOrders.value) });
+      const tcSuggestedPlan = (monthlyCost) => {
+        if (monthlyCost < TC_PLAN_MONTHLY) return TC_PLAN_OPTIONS.day;
+        if (monthlyCost < 1500) return TC_PLAN_OPTIONS.week;
+        if (monthlyCost < 2500) return TC_PLAN_OPTIONS.month;
+        if (monthlyCost < 4000) return TC_PLAN_OPTIONS.six;
+        return TC_PLAN_OPTIONS.year;
+      };
+      const tcCalculate = ({ broker, perOrder, monthlyOrders }) => {
+        const monthlyCost = perOrder * monthlyOrders;
+        const suggestedPlan = tcSuggestedPlan(monthlyCost);
+        const common = {
+          broker, perOrder, monthlyOrders, monthlyCost, suggestedPlan,
+          monthlySaving: monthlyCost - TC_PLAN_MONTHLY,
+          sixMonthSaving: (monthlyCost * 6) - TC_PLAN_180,
+          breakEvenOrders: Math.ceil(TC_PLAN_MONTHLY / perOrder),
+          dayBreakEvenOrders: Math.ceil(TC_DAY_PLAN / perOrder)
+        };
+        if (monthlyCost < TC_PLAN_MONTHLY) return { ...common, type: "neutral", label: "A practical fit for now", title: "Regular brokerage may suit your current activity", copy: `Your estimated monthly brokerage is below the ₹1,000 monthly equivalent of the 6-month plan. There may be no need for a longer commitment yet. The ${suggestedPlan.label} is the closest low-commitment option to compare.`, cta: "Open an account with Geojit", support: "Explore Geojit first. You can choose a Traders Club plan later when it genuinely suits your activity." };
+        if (monthlyCost < 1500) return { ...common, type: "caution", label: "A flexible starting point", title: `${suggestedPlan.label} is worth comparing`, copy: "Your estimate is close to the longer-plan break-even range. A shorter commitment may help you experience the platform before deciding on a longer plan.", cta: "Open Account & Compare Plans", support: "You can review every plan during account opening before making a decision." };
+        return { ...common, type: "success", label: "Closest fit based on your inputs", title: `${suggestedPlan.label} may suit your current pattern`, copy: `At about ${monthlyOrders.toLocaleString("en-IN")} orders a month, a fixed plan appears more economical than paying ${tcFormatINR(perOrder)} per order with ${broker}. We have highlighted the option that most closely reflects your estimated activity.`, cta: "Open Account & Join Traders Club", support: "You can review complete plan details before choosing what feels right for you." };
+      };
+      const tcAnimateValue = (element, value) => {
+        if (value <= 0) { element.textContent = "No saving"; return; }
+        const start = performance.now();
+        const duration = 600;
+        const frame = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          element.textContent = tcFormatINR(value * (1 - Math.pow(1 - progress, 3)));
+          if (progress < 1) requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      };
+      const tcUpdatePreview = () => {
+        const { perOrder, monthlyOrders } = tcInputs();
+        tc$("tcLiveMonthly").textContent = Number.isFinite(perOrder) && perOrder > 0 && Number.isFinite(monthlyOrders) && monthlyOrders > 0 ? `${tcFormatINR(perOrder * monthlyOrders)} / month` : "Add your order count";
+      };
+      const tcHighlightPlan = () => {
+        document.querySelectorAll(".calc-plan-card").forEach((card) => { card.classList.remove("is-recommended"); card.removeAttribute("aria-current"); const badge = card.querySelector(".calc-fit-badge"); if (badge) badge.textContent = "Closest fit"; });
+        document.querySelectorAll("#plans .plan-card").forEach((card) => card.classList.remove("calc-suggested-outline"));
+        const compact = tc$(tcCalculation.suggestedPlan.cardId);
+        const detailed = tc$(tcCalculation.suggestedPlan.pageCardId);
+        if (compact) { compact.classList.add("is-recommended"); compact.setAttribute("aria-current", "true"); }
+        if (detailed) detailed.classList.add("calc-suggested-outline");
+        if (tcCalculation.type === "neutral" && compact) {
+          const badge = compact.querySelector(".calc-fit-badge");
+          if (badge) badge.textContent = "Flexible option";
+          tc$("tcPlanGuidance").textContent = "Regular brokerage may still be practical; this is the lowest-commitment option to compare.";
+        } else {
+          tc$("tcPlanGuidance").textContent = "We have highlighted the closest fit based on the activity you entered.";
+        }
+      };
+      const tcRenderResult = () => {
+        const box = tc$("tcRecommendationBox");
+        box.className = "calc-recommendation";
+        if (tcCalculation.type !== "success") box.classList.add(tcCalculation.type);
+        tc$("tcRecLabel").textContent = tcCalculation.label;
+        tc$("tcRecTitle").textContent = tcCalculation.title;
+        tc$("tcRecCopy").textContent = tcCalculation.copy;
+        tc$("tcGreeting").textContent = `Thanks, ${tcLeadPayload.name.split(" ")[0]}. Here is what your inputs suggest.`;
+        tc$("tcCurrentMonthly").textContent = tcFormatINR(tcCalculation.monthlyCost);
+        tcAnimateValue(tc$("tcMonthlySaving"), tcCalculation.monthlySaving);
+        tcAnimateValue(tc$("tcSixMonthSaving"), tcCalculation.sixMonthSaving);
+        tc$("tcBreakEven").innerHTML = `At ${tcFormatINR(tcCalculation.perOrder)} brokerage per order, the 6-month plan reaches its monthly break-even at approximately <strong>${tcCalculation.breakEvenOrders} orders per month</strong>. The ₹99 day plan reaches break-even at around <strong>${tcCalculation.dayBreakEvenOrders} orders in a day</strong>.`;
+        tcHighlightPlan();
+        const cta = tc$("tcCalcPrimaryCta");
+        cta.innerHTML = `${tcCalculation.cta} <span class="arrow">→</span>`;
+        cta.href = buildUrl(HELLO_URL, { traders_club_plan: tcCalculation.suggestedPlan.key, traders_club_plan_label: PLAN_LABELS[tcCalculation.suggestedPlan.key], utm_content: `calculator_result_${tcCalculation.suggestedPlan.key}` });
+        tc$("tcCtaSupport").textContent = tcCalculation.support;
+        tcShowPanel(tc$("tcResultPanel"));
+        track("Traders_Club_Calculator_Result_Viewed", { broker: tcCalculation.broker, monthly_orders: tcCalculation.monthlyOrders, estimated_monthly_brokerage: tcCalculation.monthlyCost, recommended_plan: tcCalculation.suggestedPlan.key, recommendation_type: tcCalculation.type });
+      };
+      const tcLeadSubmit = async (payload) => {
+        window.dispatchEvent(new CustomEvent("geojit:brokerage-lead", { detail: payload }));
+        const endpoint = document.documentElement.dataset.leadEndpoint || window.GEOJIT_LEAD_ENDPOINT || "";
+        if (!endpoint) { console.info("Brokerage calculator lead captured in front-end event. Configure data-lead-endpoint to persist it.", payload); return; }
+        const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), credentials: "omit" });
+        if (!response.ok) throw new Error(`Lead endpoint returned ${response.status}`);
+      };
+
+      tcBrokerage.addEventListener("input", tcUpdatePreview);
+      tcOrders.addEventListener("input", tcUpdatePreview);
+      tc$("tcSampleBtn").addEventListener("click", () => { tcBroker.value = "Zerodha"; tcBrokerage.value = "20"; tcOrders.value = "250"; tcUpdatePreview(); track("Traders_Club_Calculator_Example_Used"); });
+      tcCalcForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const error = tc$("tcPatternError");
+        tcClearError(error);
+        const inputs = tcInputs();
+        if (!inputs.broker) { tcShowError(error, "Please select your current broker so the comparison feels relevant."); tcBroker.focus(); return; }
+        if (!Number.isFinite(inputs.perOrder) || inputs.perOrder <= 0) { tcShowError(error, "Please enter a valid brokerage amount per order."); tcBrokerage.focus(); return; }
+        if (!Number.isFinite(inputs.monthlyOrders) || inputs.monthlyOrders < 1) { tcShowError(error, "Please enter the approximate number of F&O orders you place in a month."); tcOrders.focus(); return; }
+        tcCalculation = tcCalculate(inputs);
+        tc$("tcInputSummary").textContent = `${inputs.broker} · ${tcFormatINR(inputs.perOrder)} per order · ${inputs.monthlyOrders.toLocaleString("en-IN")} orders/month`;
+        tcShowPanel(tc$("tcLeadPanel"));
+        setTimeout(() => tcFullName.focus({ preventScroll: true }), 350);
+        track("Traders_Club_Calculator_Details_Entered", { broker: inputs.broker, brokerage_per_order: inputs.perOrder, monthly_orders: inputs.monthlyOrders });
+      });
+      tc$("tcBackToPattern").addEventListener("click", () => tcShowPanel(tc$("tcPatternPanel")));
+      tc$("tcRecalculateBtn").addEventListener("click", () => tcShowPanel(tc$("tcPatternPanel")));
+      tcLeadForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const error = tc$("tcLeadError");
+        tcClearError(error);
+        const name = tcFullName.value.trim().replace(/\s+/g, " ");
+        const mobile = tcMobile.value.replace(/\D/g, "");
+        const email = tcEmail.value.trim().toLowerCase();
+        if (name.length < 2) { tcShowError(error, "Please enter your name so we can personalise the estimate."); tcFullName.focus(); return; }
+        if (!/^[6-9]\d{9}$/.test(mobile)) { tcShowError(error, "Please enter a valid 10-digit Indian mobile number."); tcMobile.focus(); return; }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { tcShowError(error, "Please check the email address, or leave it blank if you prefer."); tcEmail.focus(); return; }
+        if (!tcConsent.checked) { tcShowError(error, "Please confirm your communication preference to continue."); tcConsent.focus(); return; }
+        tcLeadPayload = { name, mobile: `+91${mobile}`, email, consent: true, broker: tcCalculation.broker, brokerage_per_order: tcCalculation.perOrder, monthly_orders: tcCalculation.monthlyOrders, estimated_monthly_brokerage: tcCalculation.monthlyCost, recommended_route: tcCalculation.type, recommended_plan: tcCalculation.suggestedPlan.key, potential_monthly_saving: Math.max(0, tcCalculation.monthlySaving), potential_180_day_saving: Math.max(0, tcCalculation.sixMonthSaving), captured_at: new Date().toISOString(), page_url: window.location.href, referrer: document.referrer, utm: getCampaignParams() };
+        const button = tc$("tcResultBtn");
+        button.disabled = true;
+        button.textContent = "Preparing your estimate";
+        try { await tcLeadSubmit(tcLeadPayload); } catch (errorObject) { console.error("Lead submission failed", errorObject); }
+        finally { button.disabled = false; button.textContent = "Show my estimate"; }
+        track("Traders_Club_Calculator_Lead_Submitted", { broker: tcCalculation.broker, brokerage_per_order: tcCalculation.perOrder, monthly_orders: tcCalculation.monthlyOrders, estimated_monthly_brokerage: tcCalculation.monthlyCost, recommended_plan: tcCalculation.suggestedPlan.key });
+        tcRenderResult();
+      });
+      tc$("tcCalcPrimaryCta").addEventListener("click", () => track("Traders_Club_Calculator_Open_Account", { recommended_plan: tcCalculation ? tcCalculation.suggestedPlan.key : "explore", button_text: tc$("tcCalcPrimaryCta").textContent.trim() }));
+
+
+      const menuButton = document.getElementById("menuButton");
+      const navLinks = document.getElementById("navLinks");
+      menuButton.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.textContent = isOpen ? "×" : "☰";
+        document.body.classList.toggle("menu-open", isOpen);
+      });
+      navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+        document.body.classList.remove("menu-open");
+      }));
+
+      const planSwitches = document.querySelectorAll("[data-scroll-plan]");
+      planSwitches.forEach((button) => {
+        button.addEventListener("click", () => {
+          const plan = button.dataset.scrollPlan;
+          planSwitches.forEach((item) => item.classList.toggle("active", item === button));
+          const target = document.getElementById(`plan-${plan}`);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+            target.animate([
+              { transform: "translateY(0) scale(1)", boxShadow: "0 8px 26px rgba(16,44,42,.05)" },
+              { transform: "translateY(-5px) scale(1.018)", boxShadow: "0 24px 60px rgba(7,135,123,.20)" },
+              { transform: "translateY(0) scale(1)", boxShadow: "0 8px 26px rgba(16,44,42,.05)" }
+            ], { duration: 900, easing: "ease-out" });
+          }
+          track("Traders_Club_Plan_Preview", { selected_plan: plan, selected_plan_label: PLAN_LABELS[plan] });
+        });
+      });
+
+      const experienceContent = document.getElementById("experienceContent");
+      const tabs = document.querySelectorAll(".experience-tab");
+      const renderExperience = (key) => {
+        const data = experienceData[key];
+        experienceContent.innerHTML = `
+          <h3>${data.title}</h3>
+          <p>${data.copy}</p>
+          <div class="feature-list">
+            ${data.items.map((item) => `
+              <div class="feature-item">
+                <span class="feature-num">${item[0]}</span>
+                <span><strong>${item[1]}</strong><small>${item[2]}</small></span>
+              </div>
+            `).join("")}
+          </div>
+          `;
+        experienceContent.style.animation = "none";
+        requestAnimationFrame(() => { experienceContent.style.animation = "contentIn .3s ease both"; });
+      };
+      renderExperience("features");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const key = tab.dataset.experience;
+          tabs.forEach((item) => {
+            const active = item === tab;
+            item.classList.toggle("active", active);
+            item.setAttribute("aria-selected", String(active));
+          });
+          renderExperience(key);
+          track("Traders_Club_Experience_Viewed", { experience_area: key });
+        });
+      });
+
+      document.getElementById("exploreExperience").addEventListener("click", () => {
+        track("Traders_Club_Explore_Experience", { button_text: "Explore the Trading Experience" });
+      });
+
+
+      /* Touch-friendly app screenshot slider */
+      const appSlider = document.getElementById("appSlider");
+      const appSlides = Array.from(document.querySelectorAll("[data-app-slide]"));
+      const appDots = Array.from(document.querySelectorAll("[data-app-dot]"));
+      const appPrev = document.getElementById("appPrev");
+      const appNext = document.getElementById("appNext");
+      let appIndex = 0;
+      let appScrollTimer = null;
+
+      const updateAppSlider = (index, shouldScroll = false) => {
+        appIndex = Math.max(0, Math.min(index, appSlides.length - 1));
+        appDots.forEach((dot, dotIndex) => {
+          const active = dotIndex === appIndex;
+          dot.classList.toggle("active", active);
+          if (active) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+        appPrev.disabled = appIndex === 0;
+        appNext.disabled = appIndex === appSlides.length - 1;
+        if (shouldScroll) {
+          appSlides[appIndex].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+          track("Traders_Club_App_Screen_Viewed", { screen_number: appIndex + 1 });
+        }
+      };
+
+      const nearestAppSlide = () => {
+        if (!appSlides.length) return 0;
+        const sliderLeft = appSlider.getBoundingClientRect().left;
+        let bestIndex = 0;
+        let bestDistance = Infinity;
+        appSlides.forEach((slide, index) => {
+          const distance = Math.abs(slide.getBoundingClientRect().left - sliderLeft);
+          if (distance < bestDistance) { bestDistance = distance; bestIndex = index; }
+        });
+        return bestIndex;
+      };
+
+      appPrev.addEventListener("click", () => updateAppSlider(appIndex - 1, true));
+      appNext.addEventListener("click", () => updateAppSlider(appIndex + 1, true));
+      appDots.forEach((dot) => dot.addEventListener("click", () => updateAppSlider(Number(dot.dataset.appDot), true)));
+      appSlider.addEventListener("scroll", () => {
+        window.clearTimeout(appScrollTimer);
+        appScrollTimer = window.setTimeout(() => updateAppSlider(nearestAppSlide(), false), 90);
+      }, { passive: true });
+      appSlider.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") { event.preventDefault(); updateAppSlider(appIndex + 1, true); }
+        if (event.key === "ArrowLeft") { event.preventDefault(); updateAppSlider(appIndex - 1, true); }
+      });
+      updateAppSlider(0, false);
+
+      document.querySelectorAll("details").forEach((details) => {
+        details.addEventListener("toggle", () => {
+          if (details.open) track("Traders_Club_FAQ_Opened", { question: details.querySelector("summary").textContent.trim() });
+        });
+      });
+
+      const revealObserver = "IntersectionObserver" in window
+        ? new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: .12 })
+        : null;
+      document.querySelectorAll(".reveal").forEach((element) => {
+        if (revealObserver) revealObserver.observe(element);
+        else element.classList.add("visible");
+      });
+
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
